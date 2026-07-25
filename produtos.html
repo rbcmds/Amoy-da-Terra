@@ -21,14 +21,17 @@
 
                 </ul>
             </nav>
+            <button class="menu-hamburguer" aria-label="Abrir Menu">
+                ☰
+            </button>
     </header>
     <main>
         <section class="titulo-descricao">
-            <div class="conteudo-texto">
+           
                 <h1 class="titulo-prod">Nossas velas & caixinha surpresa</h1>
                 <p class="subtitulo-prod">Aqui, você dita as regras do encanto. Monte a sua vela personalizada 
                     escolhendo cada detalhe abaixo ou assine o nosso clube para receber surpresas mensais.</p>
-            </div>
+           
             <img src="imgs/svg/estrela-verde-produto.svg" alt="" class="estrela1">
             <img src="imgs/svg/estrela-amarela-produto.svg" alt="" class="estrela2">
             <img src="imgs/svg/estrela-azul-produto.svg" alt="" class="estrela3">
@@ -36,7 +39,11 @@
         </section>
 
         <section class="painel-fotos">
+            <picture>
+                <source media="(max-width: 768px)" srcset="imgs/png/painel-velas-mobile.png">
             <img src="imgs/png/painel de velas.png" alt="7 fotos de diversas velas artesanais e personalizadas" class="imagem-painel">
+            </picture>
+            
         </section>
 
         <section class="sessao-formulario" id="formulario">
@@ -88,13 +95,13 @@
                 </div>
                 <div class="topico-form">
                     <h3 class="lab2">Nome e Detalhes Finais</h3>
-                    <p class="dp">Seu nome</p>
+                    <p class="subtitulo-form">Seu nome</p>
                     <input type="text" placeholder="" class="d-nome">
-                    <p class="dp">Quer deixar algum recado ou detalhe especial? (Ex: "É para presente!", "Quero uma tag com o nome X")</p>
+                    <p class="subtitulo-form">Quer deixar algum recado ou detalhe especial? (Ex: "É para presente!", "Quero uma tag com o nome X")</p>
                     <input type="text" placeholder="Adicione aqui" class="d-texto">
                 </div>
                 <div class="descricao-envio">
-                    <p class="descricao-form">Prontinho! Essas são as suas escolhas principais. Ao clicar no botão abaixo, você nos enviará essa base pelo WhatsApp para podermos alinhar os detalhes finais, combinar o frete e dar vida à sua vela do jeitinho que você imaginou.</p>
+                    <p class="descricao-form">Clique no botão abaixo para nos enviar suas escolhas e combinarmos os detalhes finais pelo WhatsApp!</p>
                 </div>
                 <a href="https://wa.me/5511999999999" target="_blank" class="botao-wpp-form">FINALIZE NO WHATSAPP</a>
             </form>
@@ -108,17 +115,17 @@
                 </div>
                 <div class="coluna-topicos">
                     <div class="conteudo-adesivo-verde">
-                        <h2>O que vem na caixa?</h2>
+                        <h2 class="titulo-verde">O que vem na caixa?</h2>
                         <div class="sub-colunas">
                             <div class="coluna1">
-                                <p class="texto-verde"><strong>A Vela do Mês:</strong> Uma vela temática com aroma inédito e exclusivo para assinantes.</p>
-                                <p class="texto-verde"><strong>Cristal Natural:</strong> Um cristal bruto ou rolado selecionado para sintonizar com a energia do mês.</p>
-                                <p class="texto-verde"><strong>Colar de Proteção:</strong> Um colar artesanal com pedra natural ou amuleto que combina com o tema do mês.</p>
+                                <p class="texto-verde"><strong>A Vela do Mês</strong></p>
+                                <p class="texto-verde"><strong>Cristal Natural</strong> </p>
+                                <p class="texto-verde"><strong>Colar de Proteção</strong></p>
                             </div>
                             <div class="coluna2">
-                                <p class="texto-verde"><strong>Pulseira de Cristais:</strong> Uma pulseira feita à mão com contas de pedras naturais e elementos da terra.</p>
-                                <p class="texto-verde"><strong>Amuleto Botânico:</strong> Um blend de ervas secas, incenso natural ou bastão de sálvia para defumação.</p>
-                                <p class="texto-verde"><strong>Chá Artesanal:</strong> Uma porção de infusão ou chá blendizado para acalmar.</p>
+                                <p class="texto-verde"><strong>Pulseira de Cristais</strong> </p>
+                                <p class="texto-verde"><strong>Amuleto Botânico</strong></p>
+                                <p class="texto-verde"><strong>Chá Artesanal</strong></p>
                             </div>
                         </div>
                     </div>
@@ -133,8 +140,10 @@
                     
                 <div class="conteudo-blob2">
                     <form action="">
-                        <input type="text" placeholder="Seu nome" required class="campo-input11">
-                        <input type="email" placeholder="Seu melhor email" required class="campo-input2">
+                        <div class="blob-visual2">
+                            <input type="text" placeholder="Seu nome" required class="campo-input11">
+                            <input type="email" placeholder="Seu melhor email" required class="campo-input22">
+                        </div>
                         <button type="submit" class="botao-blob2"> QUERO MINHA CAIXINHA</button>
                     </form> 
                 </div>

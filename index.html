@@ -9,7 +9,7 @@
 <body>
     <header> 
             <img class="logotipo" src="imgs/svg/logo.svg" alt="Logotipo da Amoy da Terra">
-            <nav class="navbar">
+            <nav class="navbar" id="navbar">
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="index.html#sobre">SOBRE</a></li>
@@ -17,12 +17,14 @@
                     <li><a href="index.html#beneficios">BENEFÍCIOS</a></li>
                     <li><a href="index.html#avaliacoes">AVALIAÇÕES</a></li>
                     <li><a href="produtos.html#surpresa">SURPRESA</a></li>
-                    <a href="produtos.html#formulario" class="botao-nav">PERSONALIZE JÁ</a>
-
+                    <li><a href="produtos.html#formulario" class="botao-nav">PERSONALIZE JÁ</a></li>
                 </ul>
             </nav>
+            <button class="menu-hamburguer" id="btn-menu" aria-label="Abrir Menu" >
+                <span class="icone-menu">☰</span>
+            </button>
     </header>
-            
+      
     <main>
         <section class="hero-home">
             <div class="texto-hero"> 
@@ -63,20 +65,22 @@
             </div>
         </section>
 
-        <section class="produtos" id="produtos">
-            <h2 class="titulo-produtos">PRODUTOS</h2>
-            <p class="descricao-produtos">Arraste para o lado para ver mais produtos</p>
-            <div class="carrossel-produtos">
-                <img src="imgs/png/Dried flowers Scented Candles.jpg" alt="Velas com flores secas decorando">
-                <img src="imgs/png/Intentional Candles Handmade.jpg" alt="Velas bem coloridas, com detalhes como olho grego, laranja seca">
-                <img src="imgs/png/vela com pedra.jpg" alt="Velas com cristais">
-                <img src="imgs/png/vela com rosto.jpg" alt="Velas com rostos na lua/sol e velas com caveira">
-                <img src="imgs/png/vela.jpg" alt="Velas mais simples com cristais">
-                <img src="imgs/png/4 velas.jpg" alt="Velas com cristais coloridas e glitter">
-                <img src="imgs/png/velas.jpg" alt="Velas mais clean, com poucos detalhes como folhas pequenas, cravos, etc">
-            </div>
-            <a href="produtos.html#formulario" class="botao-carrossel">ENCOMENDE A SUA</a>
-        </section>
+            <section class="produtos" id="produtos">
+                <div class=" blob-visual-produtos">
+                    <h2 class="titulo-produtos">PRODUTOS</h2>
+                    <p class="descricao-produtos">Arraste para o lado para ver mais produtos</p>
+                    <div class="carrossel-produtos">
+                        <img src="imgs/png/Dried flowers Scented Candles.jpg" alt="Velas com flores secas decorando">
+                        <img src="imgs/png/Intentional Candles Handmade.jpg" alt="Velas bem coloridas, com detalhes como olho grego, laranja seca">
+                        <img src="imgs/png/vela com pedra.jpg" alt="Velas com cristais">
+                        <img src="imgs/png/vela com rosto.jpg" alt="Velas com rostos na lua/sol e velas com caveira">
+                        <img src="imgs/png/vela.jpg" alt="Velas mais simples com cristais">
+                        <img src="imgs/png/4 velas.jpg" alt="Velas com cristais coloridas e glitter">
+                        <img src="imgs/png/velas.jpg" alt="Velas mais clean, com poucos detalhes como folhas pequenas, cravos, etc">
+                    </div>
+                </div>
+                <a href="produtos.html#formulario" class="botao-carrossel">ENCOMENDE A SUA</a>
+            </section>
 
         <section class="beneficios" id="beneficios">
             <h2 class="titulo-beneficios">BENEFÍCIOS</h2>
@@ -89,7 +93,7 @@
                 </div>
 
                 <div class="cores-azul">
-                    <h3 class="b2">Cores personalizáveis</h3>
+                    <h3 class="b2">Cores<br> personalizáveis</h3>
                     <p class="cores">Escolha a combinação de cores que combina com a sua energia. 
                         Da cera ao pote, tudo é pensado pra refletir quem você é.</p>
                 </div>
@@ -108,7 +112,7 @@
 
                 <div class="surpresa-roxo">
                     <h3 class="b5">Caixinha<br> surpresa</h3>
-                    <p class="surpresa">Assine nossa caixinha e receba mensalmente velas 
+                    <p class="surpresa1">Assine nossa caixinha e receba mensalmente velas 
                         e itens artesanais selecionados com carinho, direto na sua porta.</p>
                 </div>
 
@@ -187,8 +191,10 @@
                     <p class="descricao-surpresa1">Receba velas e itens artesanais exclusivos todo mês, direto na sua porta.</p>
 
                     <form action="">
+                        <div class="blob-visual">
                         <input type="text" placeholder="Seu nome" required class="campo-input1">
                         <input type="email" placeholder="Seu melhor email" required class="campo-input2">
+                         </div>
                         <button type="submit" class="botao-blob1"> QUERO MINHA CAIXINHA</button>
                     </form> 
                 </div>
@@ -232,6 +238,6 @@
             </div>
         </footer>
     </main>
-    
+    <script src="index.js"></script>
 </body>
 </html>
