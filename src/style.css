@@ -63,7 +63,7 @@ header {display: flex;
 
         .navbar {background-color: #5A3A6B;
             width: 680px;
-            height: 50px;        
+            height: 50px; 
             border-radius: 60px;
             display: flex;
             align-items: center;
@@ -74,7 +74,7 @@ header {display: flex;
         
 
     ul{display: flex;
-         gap: 15px; 
+       gap: 15px;
         list-style-type: none;
         align-items: center;
         padding: 0;
@@ -97,7 +97,7 @@ header {display: flex;
     color: #3d2748;
 }
 
-@media (max-width: 768px) {.menu-hamburguer {
+@media (max-width: 950px) {.menu-hamburguer {
         display: block;
         background: none;
         border: none;
@@ -114,13 +114,15 @@ header {display: flex;
         text-decoration: none;
         font-family: Lexend, sans-serif;
         font-weight: 700;
-        font-size: 12px;
+       white-space: nowrap;               /* nunca quebra o texto em 2 linhas */
+    padding: clamp(6px, 1.5vw, 11px) clamp(10px, 3vw, 20px);
+    font-size: clamp(10px, 1.5vw, 12px);
         box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);}
 
 
-.logotipo {width: 300px;}
+.logotipo {width: clamp(150px, 20vw, 300px);}
 
-@media (max-width: 768px) {
+@media (max-width: 950px) {
     .navbar {
         display: none;
         position: fixed;
@@ -154,26 +156,19 @@ header {display: flex;
 
     .logotipo {width: 250px;}
 
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px 20px;
-        width: 100%;
-        max-width: 100vw; 
-        box-sizing: border-box;
-    }
+   
 
 main{display: block;
 
 
         .hero-home{ display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                padding: 90px 0 0 0;
+                flex-direction: row;
+                align-items:center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 2rem;
+                padding: 90px 5% 40px 5%;
                 width: 100%;
-               
                 min-height: 692px;
                 box-sizing: border-box;
                 background-image: url('/imgs/png/fundo-hero.png');
@@ -186,47 +181,49 @@ main{display: block;
         background-image: url('/imgs/png/fundo-hero-mobile.png');
         background-position: center center;
         min-height: 757px;
-        
-    }}
+        flex-direction: column;
+        padding: 60px 5% 40px 5%;}}
 
-        .texto-hero{position: relative;
-            margin-left: 90px;
-        }
-
-         @media (max-width: 768px) {.texto-hero {
-        margin-left: 0;
-        width: 100%;
-        text-align: center;
+        .texto-hero{
         display: flex;
         flex-direction: column;
         align-items: center;
+        flex: 1 1 45%;
+        min-width: 280px;
+        gap: 3vw;}
+
+        @media (max-width: 768px) {.texto-hero {
+        width: 100%;
         order: 2;    
     }}
-        .velas-hero{position: absolute;
-            top: 100px;
-            bottom: 1px;
-            right: 10%;
-            width: 500px;   
-            height: 500px;
+        .velas-hero{
+            flex: 1 1 40%; /* por que em 3? qual a funcao de cada um?*/
+            min-width: 220px;
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1; /* nao entendi direito*/
+            object-fit: contain;
         }
 
-        @media (max-width: 768px) {.velas-hero {
-        position: static;     
-        width: 290px;
-        height: 290px;
+        @media (max-width: 768px) {.velas-hero {    
+        max-width: 290px;
+       
         margin: 20px auto;
         order: -1;}}
     
         .titulo-hero{font-family: 'Love', sans-serif;
-            font-size: 40px;
+            font-size: clamp(24px, 4vw, 40px);
             line-height: 1.5;
             text-align: center;
             margin: 10 0 15px 0px;
             z-index: 0;
-            width: 600px;}
+            max-width: 600px;
+          
+            text-shadow: 0px 0px 8px rgba(255, 248, 231, 0.8);}
         
          @media (max-width: 768px) {.titulo-hero {
-        width: 350px;
+        max-width: 350px;
         font-size: 28px;
         margin: 10px 0 15px 0;}
     }
@@ -234,11 +231,12 @@ main{display: block;
         
         .subtitulo-hero{ font-family: 'Lexend', sans-serif;
             font-weight:550;
-            font-size: 20px;
+            font-size: clamp(16px, 2vw, 20px); /* que   */
             text-align: center;
-            margin-bottom: 50px;
-            width: 570px; 
-            margin: 0 auto 50px auto;}
+            max-width: 570px; 
+             text-shadow: 0px 0px 8px rgba(255, 248, 231, 0.8);
+            }
+
         @media (max-width: 768px) {
         .subtitulo-hero { width: 90%; margin: 0 auto 30px auto; }}
         
@@ -252,24 +250,25 @@ main{display: block;
                     text-decoration: none;
                     font-family: Love, sans-serif;
                     font-weight: 700;
-                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);}    
-        
-        
-
-                
-                
+                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);}            
 
     .sobre-nos {
                 position: relative;
                 width:100%;
                 max-width: 1407px;
                 margin: 20px auto; 
-                height: 860px;
+                max-height: 860px;
                 display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                justify-content: space-between;
+                padding: 90px 3% ;
+                gap: 1.5rem;
+                 box-sizing: border-box;
                 background-image: url('/imgs/svg/fundo-sobre.svg');
                 background-size: 100% 100%;
                 background-repeat: no-repeat;
-                align-items: flex-start;
+                
             }
 
     @media (max-width: 768px) {
@@ -293,156 +292,140 @@ main{display: block;
         box-sizing: border-box;
     }
 }
-
-                
-                .foto-loja {position:absolute;
-                            top: 90px;
-                            left: 8%;
-                            width: 384px; 
-                            height: 600px;  
-                            object-fit: cover;
-                            border-radius: 20px;
-                            z-index: 2;
-                            box-shadow: 8px 10px 7px rgba(0, 0, 0, 0.35);
-                                }
-                @media (max-width: 768px) {
-                .foto-loja {
-                    order: 3;
-                    position: static;
-                    display: flex;
-                    width: 100%;
-                    max-width: 300px;
-                    height: auto;
-                    margin: 15px auto;
-                    
-                }
-            }
-
-                .coluna-conteudo {
-                                    position: absolute;
-                                    z-index: 2;
-                                    top: 90px;
-                                    left: 45%;
-                                    width: 580px;
-                                    height: 600px;
-                                    }
-                @media (max-width: 768px) {
-                .sobre-nos .coluna-loja,
-                .sobre-nos .coluna-conteudo {
-                    display: contents;
-                }
-            }
-                
-                .post-it-amarelo {
-                                background-image: url(/imgs/svg/adesivo-amarelo.svg);
-                                background-repeat: no-repeat;
-                                background-size: contain; /* pra caber na div sem cortar ? */
-                                width: 545px;
-                                height: 348px;
-                                position: relative; /* omg hiii, importante*/
-                                margin: 90px auto;}
-
-                @media (max-width: 768px) {
-                .sobre-nos .post-it-amarelo {
-                    order: 2;
-                    background-image: url('/imgs/svg/adesivo-amarelo-longo.svg');
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center;
-                    
-                    width: 100%;
-                    max-width: 380px;
-                    min-height: 390px;
-                    margin: 0 auto 15px auto;
-                    padding: 25px 20px;
-                    box-sizing: border-box;
-                    
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    text-align: center;
-                }
-            }
-
-                .titulo-sobre{
-                                font-family: 'Love', sans-serif;
-                                font-size: 32px;
-                                line-height: 1;
-                                text-align: center;
-                               }
-                @media (max-width: 768px) {
-                .titulo-sobre {
-                    font-family: 'Love', sans-serif;
-                    font-size: 24px;
-                    line-height: 1;
-                    text-align: center;
-                    width: 100%;
-                    margin-top: 0;
-                    
-                    order: -1;
-                }
-            }
-            
-                .segundo-titulo-seta .texto-loja{
-                                    
-                                    font-family: 'Love', sans-serif;
-                                    font-size: 30px;
-                                    text-align: center;
-                                    position: relative;
-                                    bottom: 40px;
-                                    
-
-                }
-                @media (max-width: 768px) {
-                    .segundo-titulo-seta {
-                        order: 4; 
-                        width: 100%;
-                        margin-top: 10px;
-                        text-align: center;
-                    }
-
-                .segundo-titulo-seta .texto-loja {
-                    
-                    text-align: center;
-                    margin-top: 10px;
-                    width: 100%;
-                    position: static;
-                }
+.coluna-loja {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
 }
-                .texto-amarelo{ 
-                                width: 460px; 
-                                font-family: 'Lexend', sans-serif;
-                                text-align: center;
-                                color: #3B2A4A;
-                                line-height: 1.6;
-                                position: absolute; /* O absolute só é seguro se o elemento "pai" dele for position: relative e tiver um tamanho bem controlado.*/
-                                top: 50px;
-                                left: 48%;
-                                transform: translateX(-50%) rotate(1.7deg);
-                                }
+                
+        .foto-loja { flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 384px;
+  
+  border-radius: 20px;
+  box-shadow: 8px 10px 7px rgba(0, 0, 0, 0.35);
+                        }
+        @media (max-width: 768px) {
+        .foto-loja {
+            order: 3;   
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: auto;
+            height: auto;
+            margin: 15px auto;
+        
+        }
+        }
 
-                @media (max-width: 768px) {
-                .texto-amarelo {
-                    /* 1. Cancela o posicionamento absoluto que joga o texto pra fora */
-                    position: static;
-                    top: auto;
-                    left: auto;
-                    bottom: auto;
-                    transform: rotate(3deg); /* Opcional: remove ou reduz a rotação no celular se quiser */
-                    
-                    /* 2. Ajusta a largura para caber no celular */
-                    width: 100%;
-                    max-width: 220px; /* Garante que o texto fique bem contido no post-it */
-                    
-                    /* 3. Estilo e tipografia */
-                    font-size: 14px;  /* Reduz um tiquinho a fonte pra caber perfeitamente */
-                    line-height: 1.4;
-                    text-align: center;
-                    margin: 0 auto;
-                    margin-bottom: 20px;
-                    order: 2;
-                }
+        .coluna-conteudo {
+                        flex: 1 1 300px;
+                          min-width: 0;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                            }
+
+        @media (max-width: 768px) {
+        .sobre-nos .coluna-loja,
+        .sobre-nos .coluna-conteudo {
+            display: contents;
+        }
+        }
+
+        .post-it-amarelo {
+                        background-image: url(/imgs/svg/adesivo-amarelo.svg);
+                        background-repeat: no-repeat;
+                        background-size: contain; /* pra caber na div sem cortar ? */
+                       width: 100%;
+                        max-width: 545px;
+                        min-height: 320px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;}
+
+        @media (max-width: 768px) {
+        .sobre-nos .post-it-amarelo {
+            order: 2;
+            background-image: url('/imgs/svg/adesivo-amarelo-longo.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            
+            width: 100%;
+            max-width: 380px;
+            min-height: 390px;
+            margin: 0 auto 15px auto;
+            padding: 25px 20px;
+            box-sizing: border-box;
+            flex-direction: column;
+            text-align: center;
+        }
+        }
+
+        .titulo-sobre{
+                        font-family: 'Love', sans-serif;
+                        font-size: clamp(24px, 3vw, 32px);
+                        line-height: 1;
+                        text-align: center;
+                        }
+        @media (max-width: 768px) {
+        .titulo-sobre {
+            font-family: 'Love', sans-serif;
+            font-size: 24px;
+            line-height: 1;
+            text-align: center;
+            width: 100%;
+            margin-top: 0;
+            order: -1;
+        }
+        }
+        .segundo-titulo-seta {
+        width: 100%;
+        
+        }
+
+        .segundo-titulo-seta .texto-loja{
+                            
+                            font-family: 'Love', sans-serif;
+                            font-size:clamp(22px, 2.5vw, 30px);
+                            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .segundo-titulo-seta {
+                order: 4; 
+                width: 100%;
+                margin-top: 10px;
+                text-align: center;
+            }
+
+        .segundo-titulo-seta .texto-loja {
+            text-align: center;
+            margin-top: 10px;
+            width: 100%;
+        }
+        }
+        .texto-amarelo{ 
+                        width: 90%;
+                        max-width: 460px;
+                        font-family: 'Lexend', sans-serif;
+                        text-align: center;
+                        color: #3B2A4A;
+                        line-height: 1.6;
+                        transform: rotate(1.7deg);
+                        }
+
+        @media (max-width: 768px) {
+        .texto-amarelo {
+        transform: rotate(3deg);
+        width: 100%;
+        max-width: 220px;
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+        margin: 0 auto 20px auto;
+        order: 2;
+        }
 }
 
 }
@@ -457,7 +440,10 @@ main{display: block;
                 background-image: url('/imgs/svg/fundo-blob-produtos.svg');
                 background-size: 100% 100%;
                 background-repeat: no-repeat;
-                display: flex;}
+                display: flex;
+                padding: 40px 5%;
+  box-sizing: border-box;
+                }
 
  @media (max-width: 768px) {
     .produtos{ background-image: none;   /* isso precisa continuar aqui */
@@ -466,11 +452,11 @@ main{display: block;
     display: flex;
     flex-direction: column;
     align-items: center;
-   
     box-sizing: border-box;
     padding: 20px 15px;
     position: relative;
-    height: auto;}
+    height: auto;
+    min-height: auto;}
  }
 .blob-visual-produtos {
     display: flex;
@@ -478,30 +464,23 @@ main{display: block;
     align-items: center;
     justify-content: flex-start;
     position: relative;
+      width: 100%;
+  max-width: 700px;
     
 }
     @media (max-width: 768px) {
     
     .blob-visual-produtos {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-        /* Seu blob adaptado do mobile */
         background-image: url('/imgs/svg/fundo-blob-roxo-mobile.svg');
         background-repeat: no-repeat;
-        
-        /* Faz o blob cobrir a largura, mas sem esticar até o botão */
         background-size: 100% 100%; 
-        background-position: top center; /* Fixa o blob no topo */
-        
+        background-position: top center;    
         width: 100%;
         max-width: 360px;
         height: 520px;
         margin: 40px auto;
         padding: 90px 20px 0 20px;
         box-sizing: border-box;
-        position: relative;
     }}
 
     .carrossel-produtos {
@@ -509,15 +488,14 @@ main{display: block;
                         overflow-x: scroll; 
                         gap: 20px;
                         padding: 20px 0;
-                        width: 700px;
+                        width: 100%;
+                        max-width: 700px;
                         scrollbar-width: none; /*esconde a barra de scroll */
-                        margin: auto;
+                        margin: 0 auto;
                         
 }
 
 @media(max-width: 768px) {.carrossel-produtos {
-        position: static;
-        width: 100%;
         max-width: 210px; 
         margin: 0 auto;
         padding: 0;
@@ -525,8 +503,8 @@ main{display: block;
     }}
 
     .carrossel-produtos img {
-                   width: 400px; 
-                    height: 350px;
+                    width: clamp(220px, 30vw, 400px);
+                    height: clamp(190px, 26vw, 350px);
                     border-radius: 16px;
                     flex-shrink: 0;  
                     object-fit: cover;
@@ -543,13 +521,10 @@ main{display: block;
 
     .botao-carrossel{
                     display: inline-block;
-                    position: static;
                     background-color: #E8C547; 
                     color: #3d2748;            
                     padding: 14px 20px;
                     border-radius: 70px;
-                    top: auto;    
-                    left: auto;
                     text-decoration: none;
                     font-family: Love, sans-serif;
                     font-weight: 700;
@@ -560,20 +535,15 @@ main{display: block;
 
     @media (max-width: 768px){
         .botao-carrossel {
-       position: static;
-    left: auto;
-    transform: none;
-    width: 100%;
-    max-width: 270px;
-    height: 50px;
+        width: 100%;
+        max-width: 270px;
+        height: 50px;
      margin-top: 10px;
-     align-items: center; /* Impede a quebra de texto */
     }}
 
     .titulo-produtos{
-                    position: static;
                     font-family: 'Love', sans-serif;
-                    font-size: 32px;
+                    font-size: clamp(24px, 3vw, 32px);
                     text-align: center;
                     color:#E8C547;
                     margin-top: 0;
@@ -582,15 +552,13 @@ main{display: block;
     @media (max-width:768px) {.titulo-produtos {    
         font-size: 24px;
         margin-bottom: 40px;
-        position: static;
-        top: auto;
     }}
+
     .descricao-produtos{
-                        position: static;
                         font-family: 'Lexend', sans-serif;
                         color:#E8C547;
                         text-align: center;
-                        font-size: 18px;
+                        font-size:  clamp(15px, 1.5vw, 18px);
                         font-weight: 550;
                         margin-top: 0;
                         margin-bottom: 20px;
@@ -599,34 +567,29 @@ main{display: block;
         font-size: 14px;
         margin-bottom: 40px;
         width: 184px;
-        top: auto;
-        position: static;
-
     }}
     
     
-    .beneficios{position: relative; /*qria saber oq isso como frame influencia ...*/
-                width:100%;
-                height: 790px;        
+    .beneficios{ width: 100%;
+  padding: 60px 5%;
+  box-sizing: border-box;
+  text-align: center;     
     }
 
     @media (max-width: 768px) {
 
 
     .beneficios {
-        width: 100%;
-        padding: 40px 15px;
-        height: auto; 
-        box-sizing: border-box;
-        text-align: center; 
+         padding: 40px 15px;
     }}
 
 
     .grade-beneficios {
-    position: relative;
-    width: 100%;
-    height: 790px;
-    padding: 88px;
+    display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 @media (max-width: 768px){
     .grade-beneficios {
@@ -642,14 +605,19 @@ main{display: block;
     }
 }
 
-    .titulo-beneficios{position: absolute; 
-                    font-family: 'Love', sans-serif;
-                    font-size: 32px;
-                    text-align: center;
-                    color:#000;
-                    left: 50%;
-                    margin-top: 20px;
-                    transform: translateX(-50%);}
+@media (max-width: 900px) {
+  .grade-beneficios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+    .titulo-beneficios{font-family: 'Love', sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  text-align: center;
+  color: #000;
+  margin-bottom: 40px;}
+
     @media (max-width: 768px) {
         .titulo-beneficios {
         font-size: 24px;
@@ -658,196 +626,81 @@ main{display: block;
     }
 
     
-    .artesanal-amarelo{
-                    position: absolute;
-                    background-color: #E8C547; 
-                    width: 330px;
-                    height: 230px; 
-                    padding:105px 28px 51px;
-                    border-radius: 20px;
-                    top: 127px;
-                    bottom:419px;
-                    left: 10%;
-                    border:1px solid rgba(0, 0, 0, 1);
-                    text-align: center;
-                    font-family: Lexend, sans-serif;
-                    color: #5A3A6B;
-                    font-weight: 550px;
-                    font-size: 14px;
-                    line-height: 1.5;
-                    box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
-
-    .cores-azul{position: absolute;
-                background-color: #4F7CAC; 
-                width: 330px;
-                height: 230px;           
-                padding:105px 28px 51px;
-                border-radius: 20px;
-                top: 127px;
-                bottom:419px;
-                left: 50%;
-                transform: translateX(-50%);
-                border:1px solid rgba(0, 0, 0, 1);
-                text-align: center;
-                font-family: Lexend, sans-serif;
-                color: #F0E8D8;
-                font-weight: 550px;
-                font-size: 14px;
-                line-height: 1.5;
-                box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
-
-    .aromas-verde{position: absolute;
-                background-color: #7EA172; 
-                width: 330px;
-                height: 230px;           
-                padding:105px 28px 51px;
-                border-radius: 20px;
-                top: 127px;
-                bottom:419px;
-                right: 10%;
-                border:1px solid rgba(0, 0, 0, 1);
-                text-align: center;
-                font-family: Lexend, sans-serif;
-                color: #5A3A6B;
-                font-weight: 550px;
-                font-size: 14px;
-                line-height: 1.5;
-                box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
-    .edicao-melancia{
-                    position: absolute;
-                    background-color: #E55B5B; 
-                    width: 330px;
-                    height: 230px; 
-                    padding:105px 28px 51px;
-                    border-radius: 20px;
-                    top: 450px;
-                    bottom:88px;
-                    left: 10%;
-                    border:1px solid rgba(0, 0, 0, 1);
-                    text-align: center;
-                    font-family: Lexend, sans-serif;
-                    color: #5A3A6B;
-                    font-weight: 550px;
-                    font-size: 14px;
-                    line-height: 1.5;
-                    box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
-
-    .surpresa-roxo{position: absolute;
-                background-color: #5A3A6B; 
-                width: 330px;
-                height: 230px;           
-                padding:105px 28px 51px;
-                border-radius: 20px;
-                top: 450px;
-                bottom:88px;
-                left: 50%;
-                transform: translateX(-50%);
-                border:1px solid rgba(0, 0, 0, 1);
-                text-align: center;
-                font-family: Lexend, sans-serif;
-                color: #F0E8D8;
-                font-weight: 550px;
-                font-size: 14px;
-                line-height: 1.5;
-                box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
-
-    .ingredientes-laranja{position: absolute;
-                background-color: #E37A47; 
-                width: 330px;
-                height: 230px;           
-                padding:105px 38px 51px;
-                border-radius: 20px;
-                top: 450px;
-                bottom:88px;
-                right: 10%;
-                border:1px solid rgba(0, 0, 0, 1);
-                text-align: center;
-                font-family: Lexend, sans-serif;
-                color: #5A3A6B;
-                font-weight: 550px;
-                font-size: 14px;
-                line-height: 1.5;
-                box-shadow: 10px 13px 2px rgba(90, 58, 107, 3);}
+    .artesanal-amarelo,
+.cores-azul,
+.aromas-verde,
+.edicao-melancia,
+.surpresa-roxo,
+.ingredientes-laranja {
+  width: 100%;
+  min-height: 230px;
+  padding: 30px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 1);
+  text-align: center;
+  font-family: Lexend, sans-serif;
+  font-weight: 550;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 10px 13px 2px rgba(90, 58, 107, 1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.artesanal-amarelo { background-color: #E8C547; color: #5A3A6B; }
+.cores-azul        { background-color: #4F7CAC; color: #F0E8D8; }
+.aromas-verde       { background-color: #7EA172; color: #5A3A6B; }
+.edicao-melancia    { background-color: #E55B5B; color: #5A3A6B; }
+.surpresa-roxo       { background-color: #5A3A6B; color: #F0E8D8; }
+.ingredientes-laranja { background-color: #E37A47; color: #5A3A6B; }
     
     @media(max-width: 768px){.artesanal-amarelo,
-    .cores-azul,
-    .aromas-verde,
-    .edicao-melancia,
-    .surpresa-roxo,
-    .ingredientes-laranja {
-        display: block;
-        position: static; /* Zera os absolutes do desktop */
-        width: 100%;
-        max-width: 320px;
-        height: auto;
-        height: auto;
-        min-height: 0;
-        transform: none;
-        padding: 20px;
-        border-radius: 16px;
-        box-sizing: border-box;
-        text-align: center;
-    }}
+  .cores-azul,
+  .aromas-verde,
+  .edicao-melancia,
+  .surpresa-roxo,
+  .ingredientes-laranja {
+    padding: 20px;
+    min-height: 0;}}
                 
 
 
-    .b1, .b3, .b4, .b6{position: absolute;
-        width: 10px;
-        height: 70px;
-        font-family: 'Love', sans-serif;
-        font-size: 24px;
-        line-height: 1.5;
-        color: #5A3A6B;
-        top: 22px;
-        left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-        transform: translateX(-50%);
-        width: 100%;
-        text-align: center;
-         }
-
-    .b2, .b5{position: absolute;
-        width: 10px;
-        height: 70px;
-        font-family: 'Love', sans-serif;
-        font-size: 24px;
-        line-height: 1.5;
-        color: #F0E8D8;
-        top: 22px;
-        left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-        transform: translateX(-50%);
-        width: 100%;
-        text-align: center;
-         }   
+    .b1, .b2, .b3, .b4, .b5, .b6 {
+  font-family: 'Love', sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.3;
+  margin: 0;
+}
+.artesanal, .cores, .aromas, .edicao, .surpresa, .ingredientes {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
 
      @media(max-width: 768px){.b1, .b2, .b3, .b4, .b5, .b6 {
-        position: static;
-        top: auto;
-        left: auto;
-        font-size: 18px;
-        line-height: 1.2;
-        margin-top: 0;
-        margin-bottom: 8px;
-        transform: none;
-        padding: 8px 0; 
-        ;
+    font-size: 18px;
     }}
 
      @media(max-width: 768px){.artesanal, .cores, .aromas, .edicao, .surpresa, .ingredientes {
-        position: static;
-        top: auto;
-        left: auto;
-        font-size: 13px;
-        line-height: 1.4;
-        margin: 0;
+    font-size: 13px;
+  
     }}
 
-    .avaliacoes{position: relative;
-                width:100%;
-              
-                height: 718px;
-                background-image: url('/imgs/svg/fundo-avaliacoes.svg');
-                background-repeat: no-repeat;
-                background-size: 100% 100%;
+    .avaliacoes{ position: relative;
+  width: 100%;
+  min-height: 718px;
+  padding: 100px 5% 40px 5%;
+  box-sizing: border-box;
+  background-image: url('/imgs/svg/fundo-avaliacoes.svg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
          }
     @media(max-width: 768px){
 
@@ -860,69 +713,54 @@ main{display: block;
 }
 
 
-    .titulo-avaliacoes{position: absolute; 
-                    font-family: 'Love', sans-serif;
-                    font-size: 32px;
-                    text-align: center;
-                    color:#5A3A6B;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    top: 40px;              
+    .titulo-avaliacoes{ font-family: 'Love', sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  text-align: center;
+  color: #5A3A6B;
+  margin: 0 0 8px 0;           
     }
-@media(max-width: 768px){
-    .titulo-avaliacoes {
-        position: static;
-        transform: none;
-        left: auto;
-        top: auto;
-        font-size: 24px;
-        margin: 0 0 8px 0;
-    }
+
+
+    .subtitulo-avaliacoes{font-family: 'Lexend', sans-serif;
+  color: #5A3A6B;
+  text-align: center;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 550;
+  margin: 0 0 40px 0; }
+
+
+    @media (max-width: 768px) {
+  .titulo-avaliacoes {
+    font-size: 24px;
+  }
+  .subtitulo-avaliacoes {
+    font-size: 16px;
+    margin: 0 0 20px 0;
+  }
 }
-
-    .subtitulo-avaliacoes{position: absolute;
-                        font-family: 'Lexend', sans-serif;
-                        color: #5A3A6B;
-                        text-align: center;
-                        font-size: 18px;
-                        top: 110px;
-                        left: 50%;
-                        transform: translateX(-50%);
-                        font-weight: 550px; }
-
-
-        @media(max-width: 768px){.subtitulo-avaliacoes {
-        position: static;
-        transform: none;
-        left: auto;
-        top: auto;
-        font-size: 16px;
-        margin: 0 0 20px 0;
-    }}
     .card-avaliacao{background-color: #4F7CAC;
-                    border-radius: 20px;
-                    width: 357px;
-                    height: 234px;
-                    position: relative; 
-                    font-family: Lexend, sans-serif;
-                    box-shadow: 8px 10px 7px rgba(0, 0, 0, 0.15);
-                    /*esses dois a seguir permitem q o coment e o nome (ou seja o conteudo dentro) fiquem um embaixo do outro*/
-                    display: flex;
-                    flex-direction: column;
-                    /*esses dois centralizam*/
-                    justify-content: center; /*centro vertical */
-                    align-items: center; /*centro horizontal */
-                    box-sizing: border-box; /*nao entendi p que serve direito*/
-                    gap: 10px;
-                    padding: 10px 20px;}
+  border-radius: 20px;
+  width: clamp(280px, 30vw, 357px);
+  min-height: 234px;
+  flex-shrink: 0;
+  position: relative;
+  font-family: Lexend, sans-serif;
+  box-shadow: 8px 10px 7px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 10px;
+  padding: 10px 20px;}
 
         @media(max-width: 768px){.card-avaliacao {
-        width: 100%;          /* ocupa a largura do container (max 350px) */
-        max-width: 300px;
-        height: auto;         /* deixa o texto ditar a altura */
-        min-height: 220px;
-        flex-shrink: 0;
-        scroll-snap-align: center;
+        .card-avaliacao {
+    width: 100%;
+    max-width: 300px;
+    min-height: 220px;
+    scroll-snap-align: center;
+  }
     }}
 
     .card-avaliacao img{
@@ -936,32 +774,30 @@ main{display: block;
         object-fit: cover;}
 
     .carrossel-avaliacoes {
-                        width: 940px;
-                        display: flex;
-                        flex-shrink: 0;
-                        overflow-x: scroll; 
-                        gap: 120px;
-                        padding: 200px 20px 20px;
-                        scrollbar-width: none; /*esconde a barra de scroll */
-                        margin: auto;}
+                         width: 100%;
+  max-width: 940px;
+  display: flex;
+  overflow-x: scroll;
+  gap: 60px;
+  padding: 80px 20px 20px;
+  scrollbar-width: none;
+  margin: 0 auto;}
 
     @media(max-width: 768px){.carrossel-avaliacoes {
-        width: 90%;          /* em vez de 940px fixo */
-        max-width: 350px;    /* mostra só 1 card por vez */
-        gap: 20px;           /* bem menor que 120px */
-        padding: 80px 20px 20px; /* reduzido, mas mantém espaço pra foto que sobra pra cima */
-        margin: 0 auto;
-        scroll-snap-type: x mandatory; /* efeito de "parar" em cada card ao arrastar */
+        max-width: 350px;
+    gap: 20px;
+    padding: 80px 20px 20px;
+    scroll-snap-type: x mandatory;
     }}
 
     .comentario{
                 text-align: center;
-                width: 330px;
-                font-size: 14px;
+  width: 100%;
+  max-width: 330px;
+  font-size: 14px;
             }
             
     @media(max-width: 768px){.comentario {
-        width: 100%;
         font-size: 13px;
     }}
 
@@ -987,62 +823,58 @@ main{display: block;
     }}
 
     .titulo-surpresa{text-align: center;
-                    font-family: Love, sans serif;
-                    position: absolute;
-                    color: #5A3A6B;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    z-index: 2;
-                    top: 60px;
-                    font-size: 32px;
+  font-family: Love, sans-serif;
+  color: #5A3A6B;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 60px 0 0 0;
                     
                 }
         @media (max-width: 768px) {.titulo-surpresa {
-        position: static;
-        transform: none;
-        left: auto;
-        top: auto;
         font-size: 24px;
-        margin: 20px 0;
+    margin: 20px 0;
     }
 }
     .conteudo-blob1{
         background-image: url('/imgs/svg/blob-amarelo.svg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        margin: 150px auto 0 auto;
-        position: relative;
-        width: 1000px;
-        height: 650px;
-        z-index: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 60px auto 0 auto;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  box-sizing: border-box;
+  padding: 40px 20px;
     }
 
      @media (max-width: 768px) { .conteudo-blob1 {
-    background-image: none;   /* isso precisa continuar aqui */
+    background-image: none;
     width: 100%;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    min-height: auto;
     gap: 16px;
-    box-sizing: border-box;
     padding: 20px 15px;
-    position: relative;
-    height: auto;
   
     }}
-
-    @media (max-width: 768px) {
-  .conteudo-blob1 form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    width: 100%; 
-    
-  }
+.conteudo-blob1 form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
 }
-
+.blob-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
      @media (max-width: 768px) {.blob-visual {
     position: relative;
     background-image: url('/imgs/svg/fundo-blob-amarelo-mobile.svg');
@@ -1050,109 +882,67 @@ main{display: block;
     background-repeat: no-repeat;
     background-position: center;
     width: 100%;
-    max-width: 480px;   /* era 370px — aumenta a largura máxima */
+    max-width: 480px;
     height: 380px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
     gap: 12px;}
   }
-    .descricao-surpresa1{position: absolute;
-                        font-family: 'Lexend', sans-serif;
-                        color: #5A3A6B;
-                        text-align: center;
-                        font-size: 18px;
-                        top: 190px;
-                        left: 50%;
-                        transform: translateX(-50%);
-                        font-weight: 550px;
-                        font-size: 16px;
-                        width: 595px; 
+    .descricao-surpresa1{font-family: 'Lexend', sans-serif;
+  color: #5A3A6B;
+  text-align: center;
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 550;
+  width: 90%;
+  max-width: 595px;
+  margin: 0;
                         }
          @media (max-width: 768px) {.descricao-surpresa1 {
-        position: static;
-        transform: none;
-        left: auto;
-        top: auto;
-        width: 65%;
-        font-size: 16px;
-        margin-bottom: 15px;
+         width: 65%;
+    font-size: 16px;
+    margin-bottom: 15px;
     }}
-
-     
-    
-   
-    
     .botao-blob1{
-                position:absolute;
-                background-color: #E37A47;
-                border-radius: 50px;
-                width: 250px;
-                height: 50px;
-                font-family: inherit;
-                font-weight: 550;
-                border: none;
-                color:#F0E8D8;
-                font-size:  16px;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 400px;
-                text-align: center;
+                 background-color: #E37A47;
+  border-radius: 50px;
+  width: 90%;
+  max-width: 250px;
+  height: 50px;
+  font-family: inherit;
+  font-weight: 550;
+  border: none;
+  color: #F0E8D8;
+  font-size: 16px;
+  text-align: center;
+  box-shadow: 0px 4px 4px rgba(255, 255, 255, 0.5);
                 box-shadow:  0px 4px 4px rgba(255, 255, 255, 0.5);
     }
      @media (max-width: 768px) {.botao-blob1 {
-    position: static;
-    left: auto;
-    transform: none;
-    width: 100%;
+  width: 100%;
     max-width: 270px;
     height: 50px;
-     margin-top: 10px;
-    /* sem top, sem left/transform */
-  
-       
-    
+    margin-top: 10px;
     }}
-    .campo-input1{position:absolute;
-                background-color: #F0E8D8;
-                border-radius: 50px;
-                width: 360px;
-                height: 48px;
-                border: none;
-                padding: 20px;
-                font-family: inherit;
-                font-weight: 400;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 240px;
-                text-align: left;
-              }
-    .campo-input2{position:absolute;
-                background-color: #F0E8D8;
-                border-radius: 50px;
-                width: 360px;
-                height: 48px;
-                border: none;
-                padding: 20px;
-                font-family: inherit;
-                font-weight: 400;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 310px;
-                text-align: left;
-              }
-    
+
+    .campo-input1,
+.campo-input2 {
+  background-color: #F0E8D8;
+  border-radius: 50px;
+  width: 90%;
+  max-width: 360px;
+  height: 48px;
+  border: none;
+  padding: 0 20px;
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+  box-sizing: border-box;
+}
 
      @media (max-width: 768px) {.campo-input1,
     .campo-input2 {
-        position: static;
-        transform: none;
-        left: auto;
-        top: auto;
-        width: 70%;
-        max-width: 200px;
-        height: 40px;
+          width: 70%;
+    max-width: 200px;
+    height: 40px;
     
     }
 } 
@@ -1382,8 +1172,8 @@ main{display: block;
 }
 
 .painel-fotos{  position: relative;
-                height: 2300px;
-                width: 100%;
+    width: 100%;
+    height: 130vw; 
 }
 @media (max-width: 768px) {
     .painel-fotos{
@@ -1402,7 +1192,8 @@ main{display: block;
         }
     @media (max-width: 768px) {
     .imagem-painel {
-        max-width: 331px;  
+        width: 100%;      /* em vez de max-width: 331px */
+        max-width: 500px;  /* limite opcional, ajusta como quiser */
         height: auto;
     }
 }
@@ -1602,7 +1393,7 @@ d-texto{resize: none;
     height: 790px;
     box-sizing: border-box;
 }
-@media(max-width: 768px) {
+@media(max-width: 1000px) {
 .post-its {
     display: flex;
     flex-direction: column;
@@ -1624,7 +1415,7 @@ d-texto{resize: none;
                         left: 10%;                        
                 }
 
-@media(max-width: 768px) {
+@media(max-width: 1000px) {
     .coluna-descricao-clube{position: static; 
         max-width: 320px;  
         height: 220px;   
@@ -1655,7 +1446,7 @@ d-texto{resize: none;
                 color:#F0E8D8;
                 font-size: 18px;
               } 
-@media(max-width: 768px) {.titulo-laranja, 
+@media(max-width: 1000px) {.titulo-laranja, 
     .texto-laranja {
         position: static;   /* tira o absolute para não voar pra fora */
         transform: rotate(1.7deg); /* mantém a inclinação */
@@ -1682,7 +1473,7 @@ d-texto{resize: none;
                 
                 left: 50%;                        
                 }
-@media(max-width: 768px) {
+@media(max-width: 1000px) {
     .coluna-topicos {
         position: static;  
         width: 100%;
@@ -1740,7 +1531,7 @@ d-texto{resize: none;
     transform-origin: center;
 }   
 
-@media(max-width: 768px) {
+@media(max-width: 1000px) {
     .conteudo-adesivo-verde {
         position: static;   /* Tira o absolute do container interno */
         transform: rotate(1.7deg);
@@ -1797,6 +1588,7 @@ d-texto{resize: none;
             display: flex;
             align-items: center;
             flex-direction: column;
+            margin: 3% 0;
 }  
 
 
@@ -1839,35 +1631,41 @@ d-texto{resize: none;
     }
     }
 .botao-blob2{
-                position:absolute;
-                background-color: #E37A47;
-                border-radius: 50px;
-                width: 250px;
-                height: 50px;
-                font-family: inherit;
-                font-weight: 550;
-                border: none;
-                color:#F0E8D8;
-                font-size:  16px;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 450px;
-                text-align: center;
-                box-shadow:  0px 4px 4px rgba(255, 255, 255, 0.5);
-    }
-
+    position: static;
+    background-color: #E37A47;
+    border-radius: 50px;
+    width: 250px;
+    height: 50px;
+    font-family: inherit;
+    font-weight: 550;
+    border: none;
+    color:#F0E8D8;
+    font-size:  16px;
+    text-align: center;
+    box-shadow:  0px 4px 4px rgba(255, 255, 255, 0.5);
+}
 .conteudo-blob2{
         background-image: url('/imgs/svg/blob-azul.svg');
-        background-size: contain;
-        background-repeat: no-repeat;
-        position: relative;
-        width: 100%;
-        height: 75%;
-        z-index: 1;
-        background-position: center;
-        margin-top: 30px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: relative;
+   width: 100%;
+    max-width: 1067px;           /* não deixa passar do tamanho real da imagem */
+    aspect-ratio: 1067 / 659;    /* mantém a proporção exata do SVG */
+    height: auto;  
+    z-index: 1;
+    background-position: center;
+    margin-top: 30px;
     }
-
+.conteudo-blob2 form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;    /* ocupa a altura toda do conteudo-blob2, pra centralizar verticalmente também */
+}
   @media (max-width: 768px) { 
     .conteudo-blob2 {
         background-image: none;
@@ -1891,6 +1689,7 @@ d-texto{resize: none;
     align-items: center;
     justify-content: flex-start;
     position: relative;
+    gap: 20px;
     
 }
     @media (max-width: 768px) {
@@ -1922,37 +1721,23 @@ d-texto{resize: none;
 
 }
 
-.campo-input11{position:absolute;
-                background-color: #F0E8D8;
-                border-radius: 50px;
-                width: 460px;
-                height: 50px;
-                border: none;
-                padding: 20px;
-                font-family: inherit;
-                font-weight: 400;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 270px;
-                text-align: left;
-                font-size: 15px;
-              }
-    .campo-input22{position:absolute;
-                background-color: #F0E8D8;
-                border-radius: 50px;
-                width: 460px;
-                height: 50px;
-                border: none;
-                padding: 20px;
-                font-family: inherit;
-                font-size: 15px;
-                font-weight: 400;
-                left: 50%; /*mecanicamente pq ta em absolute, n entendi mt bem oq faz*/
-                transform: translateX(-50%);
-                top: 360px;
-                text-align: left;
-              }
-
+.campo-input11,
+.campo-input22 {
+    position: static;      /* tira do absolute */
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 460px;           /* mantém a largura original do desktop */
+    height: 50px;
+    background-color: #F0E8D8;
+    border-radius: 50px;
+    border: none;
+    padding: 20px;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: left;
+}
 @media (max-width: 768px){
     .campo-input11, .campo-input22{ /* Use a classe dos seus inputs aqui */
         width: 100%;
@@ -1964,6 +1749,29 @@ d-texto{resize: none;
         left: auto;
         transform: none;
         margin-left : 10px;
-
     }
+.botao-hero:hover {
+  filter: brightness(0.9);
+}
+
+button,
+.botao-nav,
+.botao-hero,
+.botao-carrossel,
+.botao-blob1,
+.botao-blob2,
+.botao-wpp-form {
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+.botao-nav:hover,
+.botao-hero:hover,
+.botao-carrossel:hover,
+.botao-blob1:hover,
+.botao-blob2:hover,
+.botao-wpp-form:hover {
+  filter: brightness(0.9); /* escurece 10% */
+}
+
 }
